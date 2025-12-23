@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        margin: 0%;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      .containor {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: 50px 300px 60px 60px 50px;
+      }
+      [class^="box"]{
+        display: grid;
+        place-items: center;
+      }
+      .box1 {
+        background-color: black;
+        color: white;
+        text-align: center;
+      }
+      .box2 {
+        background-color: orangered;
+        color: antiquewhite;
+        grid-column: 2/5;
+        text-align: center;
+      }
+      .box3 {
+        background-color: lightskyblue;
+        color: black;
+        text-align: center;
+        grid-column: 1/5;
+      }
+      .box4 {
+        background-color: black;
+        color: white;
+        text-align: center;
+        grid-row: span 2;
+        grid-column: span 2;
+      }
+      .box5 {
+        background-color: aquamarine;
+        color: black;
+        text-align: center;
+        grid-column: 4/5;
+      }
+      .box6 {
+        background-color: lightseagreen;
+        color: aliceblue;
+        text-align: center;
+        grid-column: 4/5;
+      }
+      .box7 {
+        background-color: gold;
+        text-align: center;
+        grid-column: 1/5;
+      }
+
+      @media (max-width: 450px) {
+        .containor {
+          display: grid;
+          grid-template-columns: 1fr;
+          grid-template-rows: 100px 100px 300px 300px 200px 200px 200px !important;
+        }
+
+        [class^="box"]{
+          grid-column: 1 !important;
+          grid-row: span 1 !important;
+        }
+        .box5 {
+          grid-row: 7 !important;
+        }
+        .box7 {
+          grid-row: 5 !important;
+        }
+      }
+      @media (max-width: 1024px) {
+        .containor{
+            grid-template-rows: 80px 300px 150px 100px 100px;
+        }
+        .box1 {
+          grid-column: 1/-1;
+        }
+        .box2 {
+            grid-row: 3/-1;
+            grid-column: 1;
+        }
+        .box4 {
+          grid-row: 3;
+          grid-column: 2 /-1;
+        }
+        .box5 {
+          grid-column: 4;
+          grid-row: 5;
+        }
+        .box6 {
+          grid-column: span 2;
+          grid-row: 5;
+        }
+        .box7 {
+          grid-column: 2 /-1;
+          grid-row: 4 ;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="containor">
+      <div class="box1">HEADER</div>
+      <div class="box2">MENU</div>
+      <div class="box3">HERO</div>
+      <div class="box4">MAIN</div>
+      <div class="box5">IMAGE</div>
+      <div class="box6">EXTRA</div>
+      <div class="box7">BANNER</div>
+    </div>
+  </body>
+</html>
